@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendCraft - AI-Powered Photo Recreation</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            overflow: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+        .flip-card-back {
+            overflow-y: auto;
+            transform: rotateY(180deg);
+        }
+        .glow-on-hover {
+            transition: all 0.3s ease;
+        }
+        .glow-on-hover:hover {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .prompt-box {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+        }
+        .step-number {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: black;
+        }
+        .category-card {
+            transition: all 0.3s ease;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+        }
+        .ai-tool-icon {
+            transition: all 0.3s ease;
+        }
+        .ai-tool-icon:hover {
+            transform: scale(1.1);
+        }
+        .ad-container {
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 1rem;
+            min-height: 120px;
+        }
+        .ad-placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-black border-b border-gray-800 py-4 px-6 lg:px-12 sticky top-0 z-50">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center">
+                <span class="text-2xl font-bold gradient-text">TrendCraft</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-white hover:text-yellow-400 transition">Home</a>
+                <a href="#how-to-generate" class="text-white hover:text-yellow-400 transition">How to Generate</a>
+                <a href="#trending" class="text-white hover:text-yellow-400 transition">Trending</a>
+                <a href="#categories" class="text-white hover:text-yellow-400 transition">Categories</a>
+                <a href="#reviews" class="text-white hover:text-yellow-400 transition">Reviews</a>
+            </div>
+            <div class="relative w-64 hidden lg:block">
+                <input type="text" placeholder="Search trending photos..." class="w-full bg-gray-900 text-white px-4 py-2 rounded-full focus:outline-none focus:ring-2 focus:ring-yellow-500">
+                <i data-feather="search" class="absolute right-3 top-2.5 text-gray-400"></i>
+            </div>
+            <button class="md:hidden">
+                <i data-feather="menu" class="text-white"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-black overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black z-10"></div>
+        <div class="relative z-20 container mx-auto px-6 py-24 lg:py-32">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    <span class="gradient-text">Recreate</span> Trending Photos <br> with AI Magic
+                </h1>
+                <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                    Discover trending photo styles and follow simple steps to recreate them with your own photos using AI tools.
+                </p>
+                <button class="bg-gradient-to-r from-yellow-500 to-yellow-700 text-black font-bold py-3 px-8 rounded-full hover:shadow-lg hover:shadow-yellow-500/30 transition-all">
+                    Explore Trends
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Banner 1 -->
+    <div class="ad-container">
+        <div class="ad-placeholder">
+            <!-- Place for Google Ads or other banner ads -->
+            Advertisement Banner - 728x90
+        </div>
+    </div>
+
+    <!-- How to Generate Section -->
+    <section id="how-to-generate" class="py-16 px-6 bg-gradient-to-b from-black to-gray-900">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+                <span class="gradient-text">How to Generate</span> Your Photos
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <!-- Step 1 -->
+                <div class="bg-gray-800 rounded-xl p-6 text-center ai-tool-icon">
+                    <div class="bg-red-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="step-number rounded-full w-10 h-10 flex items-center justify-center text-lg font-bold">
+                            1
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Find Inspiration</h3>
+                    <p class="text-gray-400 text-sm">Browse Pinterest for trending photo styles that match your vision</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="bg-gray-800 rounded-xl p-6 text-center ai-tool-icon">
+                    <div class="bg-green-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="step-number rounded-full w-10 h-10 flex items-center justify-center text-lg font-bold">
+                            2
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Generate Prompt</h3>
+                    <p class="text-gray-400 text-sm">Use ChatGPT with this exact prompt: "Describe this photo's style, lighting, composition, colors, and mood in detail. Focus on elements I can recreate with my own photos while maintaining my facial features."</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="bg-gray-800 rounded-xl p-6 text-center ai-tool-icon">
+                    <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="step-number rounded-full w-10 h-10 flex items-center justify-center text-lg font-bold">
+                            3
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Upload to AI Tool</h3>
+                    <p class="text-gray-400 text-sm">Use Gemini or similar AI tools with your photo and prompt</p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="bg-gray-800 rounded-xl p-6 text-center ai-tool-icon">
+                    <div class="bg-purple-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="step-number rounded-full w-10 h-10 flex items-center justify-center text-lg font-bold">
+                            4
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Generate & Refine</h3>
+                    <p class="text-gray-400 text-sm">Create your image and make adjustments as needed</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Follow our simple 4-step process to transform your photos into trending masterpieces using AI technology.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Banner 2 -->
+    <div class="ad-container">
+        <div class="ad-placeholder">
+            <!-- Place for Google Ads or other banner ads -->
+            Advertisement Banner - 728x90
+        </div>
+    </div>
+
+    <!-- Trending Section -->
+    <section id="trending" class="py-16 px-6 bg-gradient-to-b from-gray-900 to-black">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+                <span class="gradient-text">Trending</span> Now
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 - Graduation -->
+                <div class="flip-card h-[500px]">
+                    <div class="flip-card-inner glow-on-hover">
+                        <!-- Front of Card -->
+                        <div class="flip-card-front bg-gray-800">
+                            <div class="relative w-full h-full">
+                                <img src="h.png" 
+                                     alt="Graduation Photo" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute bottom-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">
+                                    Graduation
+                                </div>
+                                <div class="absolute top-4 right-4">
+                                    <button class="flip-btn bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition">
+                                        <i data-feather="rotate-cw" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back of Card - Prompt -->
+                        <div class="flip-card-back bg-gray-900 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-yellow-400">Graduation Photo</h3>
+                                <button class="flip-btn bg-gray-700 text-white p-2 rounded-full hover:bg-gray-600 transition">
+                                    <i data-feather="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <div class="flex items-start mb-3">
+                                        <p class="text-white font-medium">Use this ChatGPT prompt:</p>
+                                    </div>
+                                    <div class="prompt-box p-3 rounded-lg">
+                                        <p class="text-sm text-gray-200 mb-2">"Describe this graduation photo's style, outfit, background, and lighting in detail. Focus on elements I can recreate with my own face."</p>
+                                        <button class="copy-prompt bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-xs flex items-center transition">
+                                            <i data-feather="copy" class="w-3 h-3 mr-1"></i> Copy Prompt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 - Love -->
+                <div class="flip-card h-[500px]">
+                    <div class="flip-card-inner glow-on-hover">
+                        <!-- Front of Card -->
+                        <div class="flip-card-front bg-gray-800">
+                            <div class="relative w-full h-full">
+                                <img src="instant.png" 
+                                     alt="Love Photo" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute bottom-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">
+                                    Love
+                                </div>
+                                <div class="absolute top-4 right-4">
+                                    <button class="flip-btn bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition">
+                                        <i data-feather="rotate-cw" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back of Card - Prompt -->
+                        <div class="flip-card-back bg-gray-900 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-yellow-400">Love Photo</h3>
+                                <button class="flip-btn bg-gray-700 text-white p-2 rounded-full hover:bg-gray-600 transition">
+                                    <i data-feather="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <div class="flex items-start mb-3">
+                                        <p class="text-white font-medium">Use this ChatGPT prompt:</p>
+                                    </div>
+                                    <div class="prompt-box p-3 rounded-lg">
+                                        <p class="text-sm text-gray-200 mb-2">"Take a photo taken with a Polaroid camera. The photo should look like an ordinary photograph, without an explicit subject or property. The photo should have a slight blur and a consistent light source, like a flash from a dark room, scattered throughout the photo. Don't change the face. Change the background behind those two people with white curtains. With that girl hugging me."</p>
+                                        <button class="copy-prompt bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-xs flex items-center transition">
+                                            <i data-feather="copy" class="w-3 h-3 mr-1"></i> Copy Prompt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 - Effect -->
+                <div class="flip-card h-[500px]">
+                    <div class="flip-card-inner glow-on-hover">
+                        <!-- Front of Card -->
+                        <div class="flip-card-front bg-gray-800">
+                            <div class="relative w-full h-full">
+                                <img src="motion.jpg" 
+                                     alt="Effect Photo" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute bottom-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">
+                                    Effect
+                                </div>
+                                <div class="absolute top-4 right-4">
+                                    <button class="flip-btn bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition">
+                                        <i data-feather="rotate-cw" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back of Card - Prompt -->
+                        <div class="flip-card-back bg-gray-900 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-yellow-400">Effect Photo</h3>
+                                <button class="flip-btn bg-gray-700 text-white p-2 rounded-full hover:bg-gray-600 transition">
+                                    <i data-feather="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <div class="flex items-start mb-3">
+                                        <p class="text-white font-medium">Use this ChatGPT prompt:</p>
+                                    </div>
+                                    <div class="prompt-box p-3 rounded-lg">
+                                        <p class="text-sm text-gray-200 mb-2">"Take a photo taken with a Polaroid camera. The photo should look like an ordinary photograph, without an explicit subject or property. The photo should have a slight blur and a consistent light source, like a flash from a dark room, scattered throughout the photo. Don't change the face. Change the background behind those two people with white curtains. With that girl hugging me."</p>
+                                        <button class="copy-prompt bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-xs flex items-center transition">
+                                            <i data-feather="copy" class="w-3 h-3 mr-1"></i> Copy Prompt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 - emotion -->
+                <div class="flip-card h-[500px]">
+                    <div class="flip-card-inner glow-on-hover">
+                        <!-- Front of Card -->
+                        <div class="flip-card-front bg-gray-800">
+                            <div class="relative w-full h-full">
+                                <img src="emotion.jpg" 
+                                     alt="Emotions Photo" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute bottom-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">
+                                    Emotions
+                                </div>
+                                <div class="absolute top-4 right-4">
+                                    <button class="flip-btn bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition">
+                                        <i data-feather="rotate-cw" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back of Card - Prompt -->
+                        <div class="flip-card-back bg-gray-900 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-yellow-400">Emotions Photo</h3>
+                                <button class="flip-btn bg-gray-700 text-white p-2 rounded-full hover:bg-gray-600 transition">
+                                    <i data-feather="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <div class="flex items-start mb-3">
+                                        <p class="text-white font-medium">Use this ChatGPT prompt:</p>
+                                    </div>
+                                    <div class="prompt-box p-3 rounded-lg">
+                                        <p class="text-sm text-gray-200 mb-2">"Take a photo taken with a Polaroid camera. The photo should look like an ordinary photograph, without an explicit subject or property. The photo should have a slight blur and a consistent light source, like a flash from a dark room, scattered throughout the photo. Don't change the face. Change the background behind those two people with white curtains. With that girl hugging me."</p>
+                                        <button class="copy-prompt bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-xs flex items-center transition">
+                                            <i data-feather="copy" class="w-3 h-3 mr-1"></i> Copy Prompt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 - Travel -->
+                <div class="flip-card h-[500px]">
+                    <div class="flip-card-inner glow-on-hover">
+                        <!-- Front of Card -->
+                        <div class="flip-card-front bg-gray-800">
+                            <div class="relative w-full h-full">
+                                <img src="travel.jpg" 
+                                     alt="Travel Photo" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute bottom-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">
+                                    Travels
+                                </div>
+                                <div class="absolute top-4 right-4">
+                                    <button class="flip-btn bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition">
+                                        <i data-feather="rotate-cw" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back of Card - Prompt -->
+                        <div class="flip-card-back bg-gray-900 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-yellow-400">Travel Photo</h3>
+                                <button class="flip-btn bg-gray-700 text-white p-2 rounded-full hover:bg-gray-600 transition">
+                                    <i data-feather="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <div class="flex items-start mb-3">
+                                        <p class="text-white font-medium">Use this ChatGPT prompt:</p>
+                                    </div>
+                                    <div class="prompt-box p-3 rounded-lg">
+                                        <p class="text-sm text-gray-200 mb-2">"Take a photo taken with a Polaroid camera. The photo should look like an ordinary photograph, without an explicit subject or property. The photo should have a slight blur and a consistent light source, like a flash from a dark room, scattered throughout the photo. Don't change the face. Change the background behind those two people with white curtains. With that girl hugging me."</p>
+                                        <button class="copy-prompt bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-xs flex items-center transition">
+                                            <i data-feather="copy" class="w-3 h-3 mr-1"></i> Copy Prompt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 - Travel 2 -->
+                <div class="flip-card h-[500px]">
+                    <div class="flip-card-inner glow-on-hover">
+                        <!-- Front of Card -->
+                        <div class="flip-card-front bg-gray-800">
+                            <div class="relative w-full h-full">
+                                <img src="travel 2.jpg" 
+                                     alt="Travel Photo 2" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute bottom-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">
+                                    Travels
+                                </div>
+                                <div class="absolute top-4 right-4">
+                                    <button class="flip-btn bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition">
+                                        <i data-feather="rotate-cw" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back of Card - Prompt -->
+                        <div class="flip-card-back bg-gray-900 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-yellow-400">Travel Photo</h3>
+                                <button class="flip-btn bg-gray-700 text-white p-2 rounded-full hover:bg-gray-600 transition">
+                                    <i data-feather="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <div class="flex items-start mb-3">
+                                        <p class="text-white font-medium">Use this ChatGPT prompt:</p>
+                                    </div>
+                                    <div class="prompt-box p-3 rounded-lg">
+                                        <p class="text-sm text-gray-200 mb-2">"Take a photo taken with a Polaroid camera. The photo should look like an ordinary photograph, without an explicit subject or property. The photo should have a slight blur and a consistent light source, like a flash from a dark room, scattered throughout the photo. Don't change the face. Change the background behind those two people with white curtains. With that girl hugging me."</p>
+                                        <button class="copy-prompt bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-xs flex items-center transition">
+                                            <i data-feather="copy" class="w-3 h-3 mr-1"></i> Copy Prompt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 - Fashion -->
+                <div class="flip-card h-[500px]">
+                    <div class="flip-card-inner glow-on-hover">
+                        <!-- Front of Card -->
+                        <div class="flip-card-front bg-gray-800">
+                            <div class="relative w-full h-full">
+                                <img src="fashion.jpg" 
+                                     alt="Fashion Photo" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute bottom-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">
+                                    Fashion
+                                </div>
+                                <div class="absolute top-4 right-4">
+                                    <button class="flip-btn bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition">
+                                        <i data-feather="rotate-cw" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back of Card - Prompt -->
+                        <div class="flip-card-back bg-gray-900 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-yellow-400">Fashion Photo</h3>
+                                <button class="flip-btn bg-gray-700 text-white p-2 rounded-full hover:bg-gray-600 transition">
+                                    <i data-feather="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <div class="flex items-start mb-3">
+                                        <p class="text-white font-medium">Use this ChatGPT prompt:</p>
+                                    </div>
+                                    <div class="prompt-box p-3 rounded-lg">
+                                        <p class="text-sm text-gray-200 mb-2">"Take a photo taken with a Polaroid camera. The photo should look like an ordinary photograph, without an explicit subject or property. The photo should have a slight blur and a consistent light source, like a flash from a dark room, scattered throughout the photo. Don't change the face. Change the background behind those two people with white curtains. With that girl hugging me."</p>
+                                        <button class="copy-prompt bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-xs flex items-center transition">
+                                            <i data-feather="copy" class="w-3 h-3 mr-1"></i> Copy Prompt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 - Fashion 2 -->
+                <div class="flip-card h-[500px]">
+                    <div class="flip-card-inner glow-on-hover">
+                        <!-- Front of Card -->
+                        <div class="flip-card-front bg-gray-800">
+                            <div class="relative w-full h-full">
+                                <img src="fashion2.jpg" 
+                                     alt="Fashion Photo 2" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute bottom-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">
+                                    Fashion
+                                </div>
+                                <div class="absolute top-4 right-4">
+                                    <button class="flip-btn bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition">
+                                        <i data-feather="rotate-cw" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back of Card - Prompt -->
+                        <div class="flip-card-back bg-gray-900 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-yellow-400">Fashion Photo</h3>
+                                <button class="flip-btn bg-gray-700 text-white p-2 rounded-full hover:bg-gray-600 transition">
+                                    <i data-feather="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <div class="flex items-start mb-3">
+                                        <p class="text-white font-medium">Use this ChatGPT prompt:</p>
+                                    </div>
+                                    <div class="prompt-box p-3 rounded-lg">
+                                        <p class="text-sm text-gray-200 mb-2">"Take a photo taken with a Polaroid camera. The photo should look like an ordinary photograph, without an explicit subject or property. The photo should have a slight blur and a consistent light source, like a flash from a dark room, scattered throughout the photo. Don't change the face. Change the background behind those two people with white curtains. With that girl hugging me."</p>
+                                        <button class="copy-prompt bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-xs flex items-center transition">
+                                            <i data-feather="copy" class="w-3 h-3 mr-1"></i> Copy Prompt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 9 - Street -->
+                <div class="flip-card h-[500px]">
+                    <div class="flip-card-inner glow-on-hover">
+                        <!-- Front of Card -->
+                        <div class="flip-card-front bg-gray-800">
+                            <div class="relative w-full h-full">
+                                <img src="street.jpg" 
+                                     alt="Street Photo" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute bottom-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">
+                                    Street wears
+                                </div>
+                                <div class="absolute top-4 right-4">
+                                    <button class="flip-btn bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition">
+                                        <i data-feather="rotate-cw" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back of Card - Prompt -->
+                        <div class="flip-card-back bg-gray-900 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-yellow-400">Street wears Photo</h3>
+                                <button class="flip-btn bg-gray-700 text-white p-2 rounded-full hover:bg-gray-600 transition">
+                                    <i data-feather="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <div class="flex items-start mb-3">
+                                        <p class="text-white font-medium">Use this ChatGPT prompt:</p>
+                                    </div>
+                                    <div class="prompt-box p-3 rounded-lg">
+                                        <p class="text-sm text-gray-200 mb-2">"Take a photo taken with a Polaroid camera. The photo should look like an ordinary photograph, without an explicit subject or property. The photo should have a slight blur and a consistent light source, like a flash from a dark room, scattered throughout the photo. Don't change the face. Change the background behind those two people with white curtains. With that girl hugging me."</p>
+                                        <button class="copy-prompt bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-xs flex items-center transition">
+                                            <i data-feather="copy" class="w-3 h-3 mr-1"></i> Copy Prompt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 10 - Street 2 -->
+                <div class="flip-card h-[500px]">
+                    <div class="flip-card-inner glow-on-hover">
+                        <!-- Front of Card -->
+                        <div class="flip-card-front bg-gray-800">
+                            <div class="relative w-full h-full">
+                                <img src="street wear.jpg" 
+                                     alt="Street Photo 2" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute bottom-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">
+                                    Street wears
+                                </div>
+                                <div class="absolute top-4 right-4">
+                                    <button class="flip-btn bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition">
+                                        <i data-feather="rotate-cw" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back of Card - Prompt -->
+                        <div class="flip-card-back bg-gray-900 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-yellow-400">Street wears Photo</h3>
+                                <button class="flip-btn bg-gray-700 text-white p-2 rounded-full hover:bg-gray-600 transition">
+                                    <i data-feather="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <div class="flex items-start mb-3">
+                                        <p class="text-white font-medium">Use this ChatGPT prompt:</p>
+                                    </div>
+                                    <div class="prompt-box p-3 rounded-lg">
+                                        <p class="text-sm text-gray-200 mb-2">"Take a photo taken with a Polaroid camera. The photo should look like an ordinary photograph, without an explicit subject or property. The photo should have a slight blur and a consistent light source, like a flash from a dark room, scattered throughout the photo. Don't change the face. Change the background behind those two people with white curtains. With that girl hugging me."</p>
+                                        <button class="copy-prompt bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-xs flex items-center transition">
+                                            <i data-feather="copy" class="w-3 h-3 mr-1"></i> Copy Prompt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 11 - Street 3 -->
+                <div class="flip-card h-[500px]">
+                    <div class="flip-card-inner glow-on-hover">
+                        <!-- Front of Card -->
+                        <div class="flip-card-front bg-gray-800">
+                            <div class="relative w-full h-full">
+                                <img src="street 3.jpg" 
+                                     alt="Street Photo 3" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute bottom-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">
+                                    Street wears
+                                </div>
+                                <div class="absolute top-4 right-4">
+                                    <button class="flip-btn bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition">
+                                        <i data-feather="rotate-cw" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back of Card - Prompt -->
+                        <div class="flip-card-back bg-gray-900 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-yellow-400">Street wears Photo</h3>
+                                <button class="flip-btn bg-gray-700 text-white p-2 rounded-full hover:bg-gray-600 transition">
+                                    <i data-feather="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <div class="flex items-start mb-3">
+                                        <p class="text-white font-medium">Use this ChatGPT prompt:</p>
+                                    </div>
+                                    <div class="prompt-box p-3 rounded-lg">
+                                        <p class="text-sm text-gray-200 mb-2">"Take a photo taken with a Polaroid camera. The photo should look like an ordinary photograph, without an explicit subject or property. The photo should have a slight blur and a consistent light source, like a flash from a dark room, scattered throughout the photo. Don't change the face. Change the background behind those two people with white curtains. With that girl hugging me."</p>
+                                        <button class="copy-prompt bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-xs flex items-center transition">
+                                            <i data-feather="copy" class="w-3 h-3 mr-1"></i> Copy Prompt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 12 - Street 4 -->
+                <div class="flip-card h-[500px]">
+                    <div class="flip-card-inner glow-on-hover">
+                        <!-- Front of Card -->
+                        <div class="flip-card-front bg-gray-800">
+                            <div class="relative w-full h-full">
+                                <img src="street 4.jpg" 
+                                     alt="Street Photo 4" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute bottom-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">
+                                    Street wears
+                                </div>
+                                <div class="absolute top-4 right-4">
+                                    <button class="flip-btn bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition">
+                                        <i data-feather="rotate-cw" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Back of Card - Prompt -->
+                        <div class="flip-card-back bg-gray-900 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-yellow-400">Street wears Photo</h3>
+                                <button class="flip-btn bg-gray-700 text-white p-2 rounded-full hover:bg-gray-600 transition">
+                                    <i data-feather="x" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <div class="flex items-start mb-3">
+                                        <p class="text-white font-medium">Use this ChatGPT prompt:</p>
+                                    </div>
+                                    <div class="prompt-box p-3 rounded-lg">
+                                        <p class="text-sm text-gray-200 mb-2">"Take a photo taken with a Polaroid camera. The photo should look like an ordinary photograph, without an explicit subject or property. The photo should have a slight blur and a consistent light source, like a flash from a dark room, scattered throughout the photo. Don't change the face. Change the background behind those two people with white curtains. With that girl hugging me."</p>
+                                        <button class="copy-prompt bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-full text-xs flex items-center transition">
+                                            <i data-feather="copy" class="w-3 h-3 mr-1"></i> Copy Prompt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Banner 3 -->
+    <div class="ad-container">
+        <div class="ad-placeholder">
+            <!-- Place for Google Ads or other banner ads -->
+            Advertisement Banner - 728x90
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-16 px-6 bg-gradient-to-b from-black to-gray-900">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+                <span class="gradient-text">Categories</span>
+            </h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                <!-- Category 1 -->
+                <div class="category-card bg-gray-800 rounded-xl p-6 text-center">
+                    <div class="bg-gradient-to-br from-yellow-500 to-yellow-700 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="award" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Graduation</h3>
+                    <p class="text-gray-400 text-sm">Celebrate your achievements</p>
+                </div>
+                
+                <!-- Category 2 -->
+                <div class="category-card bg-gray-800 rounded-xl p-6 text-center">
+                    <div class="bg-gradient-to-br from-red-500 to-red-700 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="heart" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Love</h3>
+                    <p class="text-gray-400 text-sm">Romantic and couple photos</p>
+                </div>
+                
+                <!-- Category 3 -->
+                <div class="category-card bg-gray-800 rounded-xl p-6 text-center">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-700 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="zap" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Effects</h3>
+                    <p class="text-gray-400 text-sm">Creative and artistic styles</p>
+                </div>
+                
+                <!-- Category 4 -->
+                <div class="category-card bg-gray-800 rounded-xl p-6 text-center">
+                    <div class="bg-gradient-to-br from-purple-500 to-purple-700 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="smile" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Emotions</h3>
+                    <p class="text-gray-400 text-sm">Expressive and moody shots</p>
+                </div>
+                
+                <!-- Category 5 -->
+                <div class="category-card bg-gray-800 rounded-xl p-6 text-center">
+                    <div class="bg-gradient-to-br from-green-500 to-green-700 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="map-pin" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Travel</h3>
+                    <p class="text-gray-400 text-sm">Explore the world</p>
+                </div>
+                
+                <!-- Category 6 -->
+                <div class="category-card bg-gray-800 rounded-xl p-6 text-center">
+                    <div class="bg-gradient-to-br from-pink-500 to-pink-700 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="shopping-bag" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Fashion</h3>
+                    <p class="text-gray-400 text-sm">Style and trends</p>
+                </div>
+                
+                <!-- Category 7 -->
+                <div class="category-card bg-gray-800 rounded-xl p-6 text-center">
+                    <div class="bg-gradient-to-br from-indigo-500 to-indigo-700 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="trending-up" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Streetwear</h3>
+                    <p class="text-gray-400 text-sm">Urban and casual styles</p>
+                </div>
+                
+                <!-- Category 8 -->
+                <div class="category-card bg-gray-800 rounded-xl p-6 text-center">
+                    <div class="bg-gradient-to-br from-teal-500 to-teal-700 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="star" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">More</h3>
+                    <p class="text-gray-400 text-sm">Discover all categories</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Banner 4 -->
+    <div class="ad-container">
+        <div class="ad-placeholder">
+            <!-- Place for Google Ads or other banner ads -->
+            Advertisement Banner - 728x90
+        </div>
+    </div>
+
+       <!-- Reviews Section -->
+    <section id="reviews" class="py-16 px-6 bg-black">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+                What <span class="gradient-text">Users Say</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Review 1 -->
+                <div class="bg-gray-900 p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-yellow-500 flex items-center justify-center text-black font-bold mr-4">
+                            AK
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Ama K.</h4>
+                            <div class="flex">
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"The step-by-step guide made it so easy to recreate my graduation photos! The flip card interface is genius."</p>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="bg-gray-900 p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-yellow-500 flex items-center justify-center text-black font-bold mr-4">
+                            MJ
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Marcus J.</h4>
+                            <div class="flex">
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"I loved how each step was clearly explained. The copy-paste prompts saved me so much time!"</p>
+                </div>
+                
+                <!-- Review 3 -->
+                <div class="bg-gray-900 p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-yellow-500 flex items-center justify-center text-black font-bold mr-4">
+                            SL
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Sarah L.</h4>
+                            <div class="flex">
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"As a content creator, this platform has revolutionized how I create trending content. The flip-to-steps feature is brilliant!"</p>
+                </div>
+            </div>
+            
+            <!-- Review Form -->
+            <div class="bg-gray-900 rounded-xl p-8 max-w-2xl mx-auto">
+                <h3 class="text-2xl font-bold mb-6 text-center text-yellow-400">Share Your Experience</h3>
+                <form id="reviewForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-gray-300 mb-2">Your Name</label>
+                            <input type="text" id="name" class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-300 mb-2">Your Email</label>
+                            <input type="email" id="email" class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="rating" class="block text-gray-300 mb-2">Rating</label>
+                        <div class="flex space-x-2" id="ratingStars">
+                            <i data-feather="star" class="w-6 h-6 text-gray-500 rating-star cursor-pointer" data-rating="1"></i>
+                            <i data-feather="star" class="w-6 h-6 text-gray-500 rating-star cursor-pointer" data-rating="2"></i>
+                            <i data-feather="star" class="w-6 h-6 text-gray-500 rating-star cursor-pointer" data-rating="3"></i>
+                            <i data-feather="star" class="w-6 h-6 text-gray-500 rating-star cursor-pointer" data-rating="4"></i>
+                            <i data-feather="star" class="w-6 h-6 text-gray-500 rating-star cursor-pointer" data-rating="5"></i>
+                        </div>
+                        <input type="hidden" id="rating" name="rating" value="0" required>
+                    </div>
+                    
+                    <div>
+                        <label for="review" class="block text-gray-300 mb-2">Your Review</label>
+                        <textarea id="review" rows="4" class="w-full bg-gray-800 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Share your experience with TrendCraft..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 px-6 rounded-lg transition">
+                        Submit Review
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gray-800 py-12 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold gradient-text mb-4">TrendCraft</h3>
+                    <p class="text-gray-400 text-sm">
+                        Recreate trending photos with AI magic. Follow our simple process to transform your photos into professional-looking masterpieces.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition text-sm">Home</a></li>
+                        <li><a href="#how-to-generate" class="text-gray-400 hover:text-yellow-400 transition text-sm">How to Generate</a></li>
+                        <li><a href="#trending" class="text-gray-400 hover:text-yellow-400 transition text-sm">Trending</a></li>
+                        <li><a href="#categories" class="text-gray-400 hover:text-yellow-400 transition text-sm">Categories</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition text-sm">AI Tools Guide</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition text-sm">Prompt Library</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition text-sm">Photo Tips</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-400 transition text-sm">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i data-feather="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i data-feather="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i data-feather="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
+                            <i data-feather="mail" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-500 text-sm">
+                    &copy; 2023 TrendCraft. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+<script>
+    feather.replace();
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        // Flip card functionality
+        const flipButtons = document.querySelectorAll('.flip-btn');
+        flipButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.closest('.flip-card').classList.toggle('flipped');
+            });
+        });
+
+        // Copy prompt functionality
+        const copyButtons = document.querySelectorAll('.copy-prompt');
+        copyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const promptText = this.parentElement.querySelector('p').textContent;
+                navigator.clipboard.writeText(promptText).then(() => {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i data-feather="check" class="w-3 h-3 mr-1"></i> Copied!';
+                    feather.replace();
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        feather.replace();
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy text: ', err);
+                });
+            });
+        });
+
+        // Rating stars functionality
+        const ratingStars = document.querySelectorAll('.rating-star');
+        const ratingInput = document.getElementById('rating');
+        ratingStars.forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = this.getAttribute('data-rating');
+                ratingInput.value = rating;
+                ratingStars.forEach((s, index) => {
+                    s.classList.toggle('text-yellow-500', index < rating);
+                    s.classList.toggle('fill-yellow-500', index < rating);
+                });
+            });
+        });
+
+        // Review form submission
+        const reviewForm = document.getElementById('reviewForm');
+        if (reviewForm) {
+            reviewForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (ratingInput.value === '0') {
+                    alert('Please select a rating');
+                    return;
+                }
+                alert('Thank you for your review!');
+                this.reset();
+                ratingStars.forEach(star => {
+                    star.classList.remove('text-yellow-500', 'fill-yellow-500');
+                });
+                ratingInput.value = '0';
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animation for cards when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.flip-card, .category-card, .ai-tool-icon').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+    });
+
+    // Force feather icons to re-render after dynamic content changes
+    setInterval(() => {
+        feather.replace();
+    }, 1000);
+</script>
+   
+</body>
+</html>
